@@ -6,7 +6,8 @@ export default {
     const u = new URL(request.url);
     if (u.pathname.startsWith('/tg/')) return handleIdeasBot(request, env, u);
     if (u.pathname.startsWith('/api/'))
-      return onRequest({request, env, params: {path: u.pathname.slice(5).split('/')}});
+      return onRequest({request, env, params: {path: u.pathname.slice(5).split('/')}})
+        .catch(x => Response.json({err: 'Збій: ' + x.message}, {status: 500}));
     return env.ASSETS.fetch(request);
   }
 };

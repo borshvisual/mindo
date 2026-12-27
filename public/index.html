@@ -1018,7 +1018,45 @@ const post=()=>{const v=document.getElementById('v');if(!v||v.querySelector('.wi
  a.after(c);const t=c.querySelector('#wishtxt'),n=c.querySelector('#wishcnt');t.oninput=()=>n.textContent=t.value.length+'/300';
  c.querySelector('#wishbtn').onclick=async function(){const b=this,txt=t.value.trim();if(txt.length<3)return tst('Напиши трохи більше 💌');b.disabled=true;
   try{const j=await api('wish',{text:txt});t.value='';n.textContent='0/300';if(j.me){S.me=j.me;head()}tst('Побажання надіслано Аліні Василівні 💌'+(j.gain?' +'+j.gain+' M':''));if(window.nyFireworks)nyFireworks(3)}catch(x){tst(x)}b.disabled=false}};
-const v=document.getElementById('v');if(v){new MutationObserver(post).observe(v,{childList:true});post()}})();</script></body></html>
+const v=document.getElementById('v');if(v){new MutationObserver(post).observe(v,{childList:true});post()}})();</script><style id="ny-design">
+html body{background:radial-gradient(ellipse at 50% -10%,#2b4a9b 0,transparent 60%),radial-gradient(ellipse at 100% 100%,#0f5c4a 0,transparent 55%),#0a1030!important;background-attachment:fixed!important}
+html body .hero{text-align:center}
+html body .hero .hl{font-size:clamp(64px,14vw,112px);line-height:1.1;background:linear-gradient(180deg,#fff7cf 20%,#ffc93c 60%,#f08a24);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 6px 0 #7a1420) drop-shadow(0 14px 24px #0008)}
+html body .hero .hl:after{content:""}
+html body .hero p{color:#e8f0ff!important;font-weight:800;letter-spacing:.04em}
+html body .card{background:linear-gradient(180deg,#fffffff7,#eef4fff2)!important;border:1px solid #fff!important;border-radius:28px!important;box-shadow:0 24px 60px #0007,0 0 0 6px #ffffff1f,inset 0 2px 0 #fff!important;color:#1c2452}
+html body .auth-card{position:relative;overflow:visible!important}
+html body .auth-card:before{content:"🎄 ❄️ 🎁";position:absolute;top:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,#e5383b,#a4161a);padding:6px 20px;border-radius:99px;box-shadow:0 6px 16px #0005;border:2px solid #ffd76a}
+html body input,html body select,html body textarea{border-radius:16px!important;border:2px solid #cbd8f5!important;background:#fff!important;color:#1c2452!important;transition:border-color .2s,box-shadow .2s}
+html body input:focus,html body textarea:focus{outline:none;border-color:#d62839!important;box-shadow:0 0 0 4px #d6283933!important}
+html body .btn{border-radius:16px!important;font-weight:900!important;transition:transform .15s,filter .15s}
+html body .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+html body .btn:active{transform:translateY(3px)}
+html body .btn.p{background:linear-gradient(180deg,#ff5a5f,#c1121f)!important;color:#fff!important;border:0!important;box-shadow:0 5px 0 #780000,0 10px 20px #c1121f55!important}
+html body .auth-card .row{gap:12px}
+html body .auth-card .row .btn{flex:1}
+html body .pill{border-radius:99px;box-shadow:inset 0 0 0 1px #ffd76a88}
+html body .mode,html body .vote-option{border-radius:24px!important;box-shadow:0 10px 24px #0005,inset 0 2px 0 #fff5}
+html body :focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+</style>
+<div id="garland" aria-hidden="true"></div><div id="hills" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 120Q200 50 420 115T850 105T1200 90V200H0Z" fill="#8fb4ee" opacity=".35"/><path d="M0 165Q250 105 540 160T1200 140V200H0Z" fill="#eef5ff"/></svg><span style="left:3%">🎄</span><span style="left:11%;font-size:34px">🎄</span><span style="right:12%;font-size:36px">⛄</span><span style="right:3%">🎄</span></div>
+<style>
+#garland{position:fixed;top:0;left:0;right:0;height:26px;z-index:60;pointer-events:none;border-top:3px solid #1f6b45;display:flex;justify-content:space-around;overflow:hidden}
+#garland i{width:11px;height:16px;border-radius:50%;background:var(--l);box-shadow:0 0 14px 3px var(--l);animation:twk 1.6s ease-in-out infinite}
+@keyframes twk{50%{opacity:.35;box-shadow:0 0 4px var(--l)}}
+#hills{position:fixed;left:0;right:0;bottom:0;height:120px;z-index:-1;pointer-events:none}
+#hills svg{width:100%;height:100%}#hills span{position:absolute;bottom:22px;font-size:54px}
+html body .card{animation:rise .5s cubic-bezier(.2,.9,.3,1.25) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+html body .hero .hl{animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+html body .btn.p{position:relative;overflow:hidden}
+html body .btn.p:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff6,transparent);animation:shine 3s infinite}
+@keyframes shine{60%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){#garland i,html body .card,html body .hero .hl,html body .btn.p:after{animation:none!important}}
+</style>
+<script>for(let i=0;i<22;i++){const b=document.createElement('i');b.style.setProperty('--l',['#ff4d5a','#ffd23f','#4be38a','#4fc3ff'][i%4]);b.style.animationDelay=(i%4)*.4+'s';b.style.marginTop=(i%2?6:1)+'px';document.getElementById('garland').appendChild(b)}</script>
+</body></html>
 
 
 

@@ -11,7 +11,9 @@ const TP={
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json'}});
 const E=s=>J({err:s},400),enc=new TextEncoder();
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
-async function sig(env,t){if(typeof env.SECRET!=='string'||env.SECRET.length<32)throw new Error('Worker secret SECRET is missing or too short');const k=await crypto.subtle.importKey('raw',enc.encode(env.SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);return b64(await crypto.subtle.sign('HMAC',k,enc.encode(t)))}
+async function key(env){if(typeof env.SECRET==='string'&&env.SECRET.length>=32)return env.SECRET;
+let s=await env.BM.get('sys:secret');if(!s){s=b64(crypto.getRandomValues(new Uint8Array(32)));await env.BM.put('sys:secret',s)}return s}
+async function sig(env,t){const k=await crypto.subtle.importKey('raw',enc.encode(await key(env)),{name:'HMAC',hash:'SHA-256'},false,['sign']);return b64(await crypto.subtle.sign('HMAC',k,enc.encode(t)))}
 const sha=async t=>b64(await crypto.subtle.digest('SHA-256',enc.encode(t)));
 async function mk(env,p){const b=btoa(unescape(encodeURIComponent(JSON.stringify({...p,e:Date.now()+6048e5}))));return b+'.'+await sig(env,b)}
 async function ck(env,req){const [b,s]=(req.headers.get('authorization')||'').slice(7).split('.');if(!s||s!==await sig(env,b))return null;try{const p=JSON.parse(decodeURIComponent(escape(atob(b))));return p.e>Date.now()?p:null}catch{return null}}
