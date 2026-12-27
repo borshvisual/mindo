@@ -12,7 +12,7 @@ const ROBOT_ROWS = 8;
 const ROBOT_RUN_MS = 9000;
 const ROBOT_WARNING_MS = 15000;
 const ROBOT_SHOCK_MS = 2200;
-const LIVE_MODES=['classic','team','race','heist','robotrun','freeze','king','tree','snowball','lava','workshop','giftquest','cocoa','peak','cyberhack'];
+const LIVE_MODES=['classic','santagrinch','santarun','team','race','heist','robotrun','freeze','king','tree','snowball','lava','workshop','giftquest','cocoa','peak','cyberhack'];
 
 function robotAlive(g){return Object.values(g.players||{}).filter(p=>p.alive!==false)}
 function startRobotQA(g){
@@ -61,7 +61,7 @@ function finishRobotElectric(g,now){
  startRobotRun(g,now,false);
 }
 function advanceRobot(g,now){
- if(g.mode!=='robotrun'||g.phase==='lobby'||g.phase==='qa'||g.phase==='end')return false;
+ if(!['robotrun','santarun'].includes(g.mode)||g.phase==='lobby'||g.phase==='qa'||g.phase==='end')return false;
  let changed=false;
  // Movement is server-authoritative; the same room state is shared by all classmates.
  if(g.phase==='run'||g.phase==='warning'){
@@ -94,7 +94,7 @@ export class Game{
    await save();return R({ok:1});
   }
   if(!g)return R({err:'Гри з таким PIN не існує'});
-  let changed=advanceRobot(g,now);const P=Object.values(g.players),robot=g.mode==='robotrun',race=g.mode==='race',n=g.qs.length;
+  let changed=advanceRobot(g,now);const P=Object.values(g.players),robot=['robotrun','santarun'].includes(g.mode),race=g.mode==='race',n=g.qs.length;
   // автоматичні переходи: питання закінчується за таймером або коли відповіли всі; гонка — коли вийшов час або всі фінішували
   if(g.phase==='q'&&(now>=g.t0+g.per*1000||(P.length&&P.every(p=>p.ans[g.qi]))))g.phase='result';
   if(g.phase==='race'&&(now>=g.end||(P.length&&P.every(p=>p.i>=n))))g.phase='end';
@@ -278,7 +278,7 @@ export class Game{
    votes:voteModes.length?{modes:voteModes,counts:voteCounts,names:voteNames,voted:P.filter(pl=>pl.vote).length,total:P.length,myVote:p&&p.vote||'',tiedModes:g.voteTie||[],closed:!!g.votingClosed}:undefined,
    left:g.phase==='paused'?Math.max(0,(g.pausedLeft||0)/1000):robot?robotLeft:(race?(g.phase==='race'?Math.max(0,(g.end-now)/1000):0):(g.phase==='q'?Math.max(0,(g.t0+g.per*1000-now)/1000):0)),
    players:Object.entries(g.players).map(([name,pl])=>({n:name,eq:pl.eq,s:pl.s,c:pl.c,i:pl.i,t:pl.t,d:!!pl.ans[g.qi],k:!!(pl.ch&&pl.ch[g.qi]&&pl.ch[g.qi].k>=0),o:res&&!!(pl.ans[g.qi]&&pl.ans[g.qi].ok),ice:pl.ice||0,height:pl.height||0,snowballs:pl.snowballs||0,snowCorrect:pl.snowCorrect||0,snowHits:pl.snowHits||0,snowSplats:pl.snowSplats||0,snowThrown:pl.snowThrown===g.qi,toys:pl.toys||0,toyAction:pl.toyAction===g.qi,cyberReady:!!pl.cyberPass,cyberPending:!!pl.cyberPending,cyberHacks:pl.cyberHacks||0,snowLastBy:pl.snowLastBy||'',snowLastAt:pl.snowLastAt||0,orangeBy:pl.orangeBy||'',orangeAt:pl.orangeAt||0,x:pl.x,y:pl.y,dx:pl.dir&&pl.dir.x||0,dy:pl.dir&&pl.dir.y||0,alive:pl.alive!==false,moving:!!(robot&&['run','warning'].includes(g.phase)&&pl.alive!==false&&now<pl.dirUntil&&Math.hypot(pl.dir.x,pl.dir.y)>.05),correct:pl.correct||0,wrong:pl.wrong||0,charge:0,last:pl.lastRobotAns&&pl.lastRobotAns.at,stun:false})).sort((x,y)=>(Number(y.alive)-Number(x.alive))||y.s-x.s),
-   tm:g.mode==='team'?[0,1].map(t=>P.filter(x=>x.t===t).reduce((a,x)=>a+x.s,0)):undefined,
+   tm:['team','santagrinch'].includes(g.mode)?[0,1].map(t=>P.filter(x=>x.t===t).reduce((a,x)=>a+x.s,0)):undefined,
    tree:g.mode==='tree'?{decorations:g.treeCount||0,goal:g.treeGoal||25}:undefined,
    cocoa:g.mode==='cocoa'?{cups:g.cocoa||0,goal:g.cocoaGoal||8}:undefined,
    peak:g.mode==='peak'?{goal:n}:undefined,

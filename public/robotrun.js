@@ -39,7 +39,7 @@
  const item=(id)=>id&&opts.shop&&opts.shop.find(x=>x.id===id);
  const colorFrom=(id,palette)=>{if(!id)return palette[0];if(id==='o10')return '#25b957';if(id==='o11')return '#dfc6a0';if(id==='o12')return '#c13b42';if(id==='o13')return '#26366e';if(id==='o14')return '#4a78a8';if(id==='o15')return '#e985a8';if(id==='o16')return '#ff7900';let h=0;for(let i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return palette[h%palette.length]};
  function rr(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
- function drawRobot(c,x,y,scale,t){c.save();c.translate(x,y);c.scale(scale,scale);
+ function drawRobot(c,x,y,scale,t){if(window.GMODE==='santarun'){c.save();c.font=(90*scale)+'px serif';c.textAlign='center';c.fillText('🎅',x,y+Math.sin(t/150)*5);c.restore();return}c.save();c.translate(x,y);c.scale(scale,scale);
   c.globalAlpha=.25;c.fillStyle='#000';c.beginPath();c.ellipse(0,35,43,12,0,0,Math.PI*2);c.fill();c.globalAlpha=1;
   c.fillStyle='#aab4c9';rr(c,-38,-18,76,53,13,'#8995ae','#d0d7e8');
   c.fillStyle='#bdc8dc';c.beginPath();c.arc(-27,13,16,0,Math.PI*2);c.fill();c.beginPath();c.arc(27,13,16,0,Math.PI*2);c.fill();
@@ -221,7 +221,7 @@
   canvas.tabIndex=0;canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Арена втечі від робота. Керування — WASD, стрілки або джойстик.');
   attachControls();if(!raf){const loop=t=>{draw(t);raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop)}
  }
- function update(s){if(!s||s.mode!=='robotrun')return;const old=state;state=s;lastStatePerf=performance.now();if(!old||old.phase!==s.phase||((old.me&&old.me.alive)!==(s.me&&s.me.alive)))attachControls();}
+ function update(s){if(!s||!['robotrun','santarun'].includes(s.mode))return;const old=state;state=s;lastStatePerf=performance.now();if(!old||old.phase!==s.phase||((old.me&&old.me.alive)!==(s.me&&s.me.alive)))attachControls();}
  function html(h){return `<div class="rr-wrap"><canvas id="rrCanvas" class="rr-canvas" aria-label="Космічна арена Robot Run"></canvas></div>${h?`<div class="rr-teamlist">`:''}`}
  function stop(){stopControls();renderPositions.clear();canvas=null;state=null;opts={};if(raf){cancelAnimationFrame(raf);raf=0;}}
  window.RobotUI={mount,update,stop,html};
